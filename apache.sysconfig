@@ -1,6 +1,6 @@
 # Customized settings for Apache
 
-# Nice level for apache
+# Nice level for apache (SysV init only, under systemd use Nice= in a drop-in)
 SERVICE_RUN_NICE_LEVEL="+5"
 
 # config dir/file path.

@@ -1,0 +1,14 @@
+[Unit]
+Description=Disk cache cleaner for the Apache HTTP Server
+After=httpd.service
+
+[Service]
+Type=forking
+User=http
+EnvironmentFile=/etc/sysconfig/htcacheclean
+PIDFile=/run/httpd/htcacheclean.pid
+ExecStart=/usr/sbin/htcacheclean -P /run/httpd/htcacheclean.pid -d $HTCACHECLEAN_INTERVAL -p $HTCACHECLEAN_PATH -l $HTCACHECLEAN_LIMIT $HTCACHECLEAN_OPTIONS
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

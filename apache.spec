@@ -35,7 +35,7 @@ Summary(ru.UTF-8):	Самый популярный веб-сервер
 Summary(tr.UTF-8):	Lider WWW tarayıcı
 Name:		apache
 Version:	2.4.71
-Release:	1
+Release:	2
 License:	Apache v2.0
 Group:		Networking/Daemons/HTTP
 Source0:	http://www.apache.org/dist/httpd/httpd-%{version}.tar.bz2
@@ -74,6 +74,9 @@ Source31:	%{name}.service
 Source32:	%{name}-mod_http2.conf
 Source33:	%{name}-mod_md.conf
 Source34:	%{name}-mod_dav.tmpfiles
+Source35:	%{name}-htcacheclean.init
+Source36:	%{name}-htcacheclean.service
+Source37:	%{name}-htcacheclean.sysconfig
 Patch0:		%{name}-configdir_skip_backups.patch
 Patch1:		%{name}-layout.patch
 Patch2:		%{name}-suexec.patch
@@ -138,7 +141,6 @@ Requires:	%{name}-mod_rewrite = %{version}-%{release}
 Requires:	%{name}-mod_setenvif = %{version}-%{release}
 Requires:	%{name}-mod_speling = %{version}-%{release}
 Requires:	%{name}-mod_status = %{version}-%{release}
-Requires:	%{name}-mod_userdir = %{version}-%{release}
 Requires:	%{name}-mod_version = %{version}-%{release}
 Requires:	%{name}-tools = %{version}-%{release}
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
@@ -1005,7 +1007,11 @@ Summary:	Content cache keyed to URIs
 Summary(pl.UTF-8):	Pamięć podręczna wg klucza URI
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/en/mod/mod_cache.html
+Requires(post,preun):	/sbin/chkconfig
+Requires(post,preun,postun):	systemd-units >= 38
 Requires:	%{name}-base = %{version}-%{release}
+Requires:	rc-scripts
+Requires:	systemd-units >= 38
 Provides:	apache(mod_cache) = %{version}-%{release}
 
 %description mod_cache
@@ -1237,7 +1243,6 @@ Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_deflate.html
 Requires:	%{name}-base = %{version}-%{release}
 Requires:	%{name}-mod_filter = %{version}-%{release}
-Requires:	%{name}-mod_headers = %{version}-%{release}
 Provides:	apache(mod_deflate) = %{version}-%{release}
 
 %description mod_deflate
@@ -2896,6 +2901,11 @@ cp -a %{SOURCE29} $RPM_BUILD_ROOT%{_sysconfdir}/vhosts.d/example.net.conf
 cp -p %{SOURCE30} $RPM_BUILD_ROOT%{systemdtmpfilesdir}/%{name}.conf
 cp -p %{SOURCE34} $RPM_BUILD_ROOT%{systemdtmpfilesdir}/%{name}-mod_dav.conf
 
+install -d $RPM_BUILD_ROOT/var/cache/httpd/mod_cache_disk
+install -p %{SOURCE35} $RPM_BUILD_ROOT/etc/rc.d/init.d/htcacheclean
+cp -p %{SOURCE36} $RPM_BUILD_ROOT%{systemdunitdir}/htcacheclean.service
+cp -p %{SOURCE37} $RPM_BUILD_ROOT/etc/sysconfig/htcacheclean
+
 modules="
 	%{?with_bucketeer:bucketeer}
 	access_compat
@@ -3149,9 +3159,28 @@ fi
 %module_scripts mod_brotli
 %module_scripts mod_bucketeer
 %module_scripts mod_buffer
-%module_scripts mod_cache
 %module_scripts mod_case_filter
 %module_scripts mod_case_filter_in
+%post mod_cache
+/sbin/chkconfig --add htcacheclean
+%service htcacheclean restart
+%systemd_post htcacheclean.service
+%module_post
+
+%preun mod_cache
+if [ "$1" = "0" ]; then
+	%service htcacheclean stop
+	/sbin/chkconfig --del htcacheclean
+fi
+%systemd_preun htcacheclean.service
+
+%postun mod_cache
+%module_postun
+%systemd_reload
+
+%triggerpostun mod_cache -- %{name}-mod_cache < 2.4.71-2
+%systemd_trigger htcacheclean.service
+
 %module_scripts mod_cern_meta
 %module_scripts mod_cgi
 %module_scripts mod_cgid
@@ -3491,11 +3520,15 @@ fi
 %files mod_cache
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_cache.conf
+%attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) /etc/sysconfig/htcacheclean
+%attr(754,root,root) /etc/rc.d/init.d/htcacheclean
+%{systemdunitdir}/htcacheclean.service
 %attr(755,root,root) %{_sbindir}/htcacheclean
 %attr(755,root,root) %{_libexecdir}/mod_cache.so
 %attr(755,root,root) %{_libexecdir}/mod_cache_disk.so
 %attr(755,root,root) %{_libexecdir}/mod_cache_socache.so
 %{_mandir}/man8/htcacheclean.8*
+%dir %attr(770,root,http) /var/cache/httpd/mod_cache_disk
 
 %files mod_case_filter
 %defattr(644,root,root,755)

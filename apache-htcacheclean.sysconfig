@@ -1,0 +1,13 @@
+# Settings for htcacheclean, the mod_cache_disk cleaner, see htcacheclean(8)
+
+# Cache directory, the same as CacheRoot in /etc/httpd/conf.d/01_mod_cache.conf
+HTCACHECLEAN_PATH="/var/cache/httpd/mod_cache_disk"
+
+# Disk space limit, with K, M or G suffix
+HTCACHECLEAN_LIMIT="1G"
+
+# Minutes between cleaning runs
+HTCACHECLEAN_INTERVAL="15"
+
+# Other options: -n runs at low priority, -t removes emptied directories
+HTCACHECLEAN_OPTIONS="-n -t"

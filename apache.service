@@ -1,17 +1,17 @@
 [Unit]
 Description=The Apache HTTP Server
-After=syslog.target network.target remote-fs.target nss-lookup.target
+After=network.target remote-fs.target nss-lookup.target
 
 [Service]
-Type=forking
-PIDFile=/var/run/httpd.pid
+# READY comes from mod_systemd (00_mod_systemd.conf in apache-base)
+Type=notify
 EnvironmentFile=/etc/sysconfig/httpd
-ExecStartPre=/bin/sh -c '/usr/bin/test -f "${HTTPD_CONF}" -o -d "${HTTPD_CONF}" || (echo "${HTTPD_CONF} is not file or directory"; exit 1)'
 ExecStartPre=/usr/sbin/httpd -f ${HTTPD_CONF} $HTTPD_OPTS -t
-ExecStart=/usr/sbin/httpd -f ${HTTPD_CONF} $HTTPD_OPTS -k start
+ExecStart=/usr/sbin/httpd -f ${HTTPD_CONF} $HTTPD_OPTS -DFOREGROUND
 ExecReload=/usr/sbin/httpd -f ${HTTPD_CONF} $HTTPD_OPTS -t
 ExecReload=/usr/sbin/httpd -f ${HTTPD_CONF} $HTTPD_OPTS -k graceful
-ExecStop=/usr/sbin/httpd -f ${HTTPD_CONF} $HTTPD_OPTS -k stop
+# SIGTERM to the parent only, it stops its children; SIGKILL leftovers on timeout
+KillMode=mixed
 PrivateTmp=true
 
 [Install]
