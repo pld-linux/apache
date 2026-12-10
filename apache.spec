@@ -123,25 +123,25 @@ BuildRequires:	sed >= 4.0
 BuildRequires:	systemd-devel
 BuildRequires:	zlib-devel
 Requires:	%{name}-errordocs = %{version}-%{release}
-Requires:	%{name}-mod_alias = %{version}-%{release}
-Requires:	%{name}-mod_auth = %{version}-%{release}
-Requires:	%{name}-mod_autoindex = %{version}-%{release}
-Requires:	%{name}-mod_deflate = %{version}-%{release}
-Requires:	%{name}-mod_dir = %{version}-%{release}
-Requires:	%{name}-mod_env = %{version}-%{release}
-Requires:	%{name}-mod_filter = %{version}-%{release}
-Requires:	%{name}-mod_headers = %{version}-%{release}
-Requires:	%{name}-mod_log_config = %{version}-%{release}
-Requires:	%{name}-mod_logio = %{version}-%{release}
-Requires:	%{name}-mod_mime = %{version}-%{release}
-Requires:	%{name}-mod_mime_magic = %{version}-%{release}
-Requires:	%{name}-mod_negotiation = %{version}-%{release}
-Requires:	%{name}-mod_reqtimeout = %{version}-%{release}
-Requires:	%{name}-mod_rewrite = %{version}-%{release}
-Requires:	%{name}-mod_setenvif = %{version}-%{release}
-Requires:	%{name}-mod_speling = %{version}-%{release}
-Requires:	%{name}-mod_status = %{version}-%{release}
-Requires:	%{name}-mod_version = %{version}-%{release}
+Requires:	%{name}-mod_alias%{?_isa} = %{version}-%{release}
+Requires:	%{name}-mod_auth%{?_isa} = %{version}-%{release}
+Requires:	%{name}-mod_autoindex%{?_isa} = %{version}-%{release}
+Requires:	%{name}-mod_deflate%{?_isa} = %{version}-%{release}
+Requires:	%{name}-mod_dir%{?_isa} = %{version}-%{release}
+Requires:	%{name}-mod_env%{?_isa} = %{version}-%{release}
+Requires:	%{name}-mod_filter%{?_isa} = %{version}-%{release}
+Requires:	%{name}-mod_headers%{?_isa} = %{version}-%{release}
+Requires:	%{name}-mod_log_config%{?_isa} = %{version}-%{release}
+Requires:	%{name}-mod_logio%{?_isa} = %{version}-%{release}
+Requires:	%{name}-mod_mime%{?_isa} = %{version}-%{release}
+Requires:	%{name}-mod_mime_magic%{?_isa} = %{version}-%{release}
+Requires:	%{name}-mod_negotiation%{?_isa} = %{version}-%{release}
+Requires:	%{name}-mod_reqtimeout%{?_isa} = %{version}-%{release}
+Requires:	%{name}-mod_rewrite%{?_isa} = %{version}-%{release}
+Requires:	%{name}-mod_setenvif%{?_isa} = %{version}-%{release}
+Requires:	%{name}-mod_speling%{?_isa} = %{version}-%{release}
+Requires:	%{name}-mod_status%{?_isa} = %{version}-%{release}
+Requires:	%{name}-mod_version%{?_isa} = %{version}-%{release}
 Requires:	%{name}-tools = %{version}-%{release}
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
@@ -206,8 +206,8 @@ Requires(pre):	/usr/sbin/groupadd
 Requires(pre):	/usr/sbin/useradd
 Requires(post,preun,postun):	systemd-units >= 38
 Requires:	/sbin/chkconfig
-Requires:	apr >= %{apr_ver}
-Requires:	apr-util >= %{apr_util_ver}
+Requires:	apr%{?_isa} >= %{apr_ver}
+Requires:	apr-util%{?_isa} >= %{apr_util_ver}
 Requires:	psmisc >= 20.1
 Requires:	rc-scripts >= 0.4.1.23
 Requires:	sed >= 4.0
@@ -240,7 +240,7 @@ Summary:	Apache suexec wrapper
 Summary(pl.UTF-8):	Wrapper suexec do serwera WWW Apache
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/suexec.html
-Requires:	%{name}-base = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
 
 %description suexec
 The suEXEC feature provides Apache users the ability to run CGI and
@@ -321,7 +321,7 @@ Summary(pl.UTF-8):	Pliki nagłówkowe do tworzenia modułów rozszerzeń do serw
 Summary(pt_BR.UTF-8):	Arquivos de inclusão do Apache para desenvolvimento de módulos
 Summary(ru.UTF-8):	Средства разработки модулей для веб-сервера Apache
 Group:		Networking/Utilities
-Requires:	apr-util-devel >= %{apr_util_ver}
+Requires:	apr-util-devel%{?_isa} >= %{apr_util_ver}
 Requires:	libtool
 Obsoletes:	apache-apxs < 2.2.6-3
 Obsoletes:	apache-static < 2.0.47-1
@@ -358,7 +358,7 @@ Summary:	Group authorizations based on host (name or IP address)
 Summary(pl.UTF-8):	Grupowe uwierzytelnianie w oparciu o hosta (nazwę lub adres IP)
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_access_compat.html
-Requires:	%{name}-base = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_access_compat) = %{version}-%{release}
 
 %description mod_access_compat
@@ -388,7 +388,7 @@ Summary:	Apache module for executing CGI scripts based on media type or request 
 Summary(pl.UTF-8):	Moduł Apache'a do uruchamiania skryptów CGI w oparciu o rodzaj danych lub żądania
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_actions.html
-Requires:	%{name}-base = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_actions) = %{version}-%{release}
 
 %description mod_actions
@@ -410,7 +410,7 @@ Summary:	Mapping different parts of the host filesystem in the document tree and
 Summary(pl.UTF-8):	Odwzorowywanie różnych części systemu plików w drzewie dokumentów i przekierowywanie URL-i
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_alias.html
-Requires:	%{name}-base = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_alias) = %{version}-%{release}
 Provides:	webserver(alias)
 
@@ -453,7 +453,7 @@ Summary:	Easily restrict what HTTP methods can be used on the server
 Summary(pl.UTF-8):	Łatwe ograniczanie metod HTTP dostępnych na serwerze
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_allowmethods.html
-Requires:	%{name}-base = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_allowmethods) = %{version}-%{release}
 
 %description mod_allowmethods
@@ -468,7 +468,7 @@ Summary:	Sends files that contain their own HTTP headers
 Summary(pl.UTF-8):	Wysyłanie plików zawierających własne nagłówki HTTP
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_asis.html
-Requires:	%{name}-base = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_asis) = %{version}-%{release}
 
 %description mod_asis
@@ -495,11 +495,11 @@ bez wymagania skryptu CGI lub nph.
 Summary:	Virtual package which provides backward compatibility with Apache 2.0
 Summary(pl.UTF-8):	Pakiet wirtualny zapewniający kompatybilność wsteczną z Apachem 2.0
 Group:		Networking/Daemons/HTTP
-Requires:	%{name}-base = %{version}-%{release}
-Requires:	%{name}-mod_auth_basic = %{version}-%{release}
-Requires:	%{name}-mod_authn_file = %{version}-%{release}
-Requires:	%{name}-mod_authz_groupfile = %{version}-%{release}
-Requires:	%{name}-mod_authz_user = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
+Requires:	%{name}-mod_auth_basic%{?_isa} = %{version}-%{release}
+Requires:	%{name}-mod_authn_file%{?_isa} = %{version}-%{release}
+Requires:	%{name}-mod_authz_groupfile%{?_isa} = %{version}-%{release}
+Requires:	%{name}-mod_authz_user%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_auth) = %{version}-%{release}
 Provides:	webserver(auth)
 
@@ -518,7 +518,7 @@ Summary:	Apache module that allows Basic authentication
 Summary(pl.UTF-8):	Moduł Apache'a umożliwiający korzystawnie z uwierzytelnienia Basic
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_auth_basic.html
-Requires:	%{name}-base = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_auth_basic) = %{version}-%{release}
 
 %description mod_auth_basic
@@ -544,10 +544,10 @@ mod_authz_user.
 Summary:	Virtual package which provides backward compatibility with Apache 2.0
 Summary(pl.UTF-8):	Pakiet wirtualny zapewniający kompatybilność wsteczną z Apachem 2.0
 Group:		Networking/Daemons/HTTP
-Requires:	%{name}-base = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
 Requires:	%{name}-dbmtools = %{version}-%{release}
-Requires:	%{name}-mod_authn_dbm = %{version}-%{release}
-Requires:	%{name}-mod_authz_dbm = %{version}-%{release}
+Requires:	%{name}-mod_authn_dbm%{?_isa} = %{version}-%{release}
+Requires:	%{name}-mod_authz_dbm%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_auth_dbm) = %{version}-%{release}
 
 %description mod_auth_dbm
@@ -563,7 +563,7 @@ Summary:	User authentication using MD5 Digest Authentication
 Summary(pl.UTF-8):	Uwierzytelnianie użytkowników przy użyciu MD5 Digest
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_auth_digest.html
-Requires:	%{name}-base = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_auth_digest) = %{version}-%{release}
 
 %description mod_auth_digest
@@ -577,7 +577,7 @@ Summary:	Form authentication
 Summary(pl.UTF-8):	Uwierzytelnianie poprzez formularz
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_auth_form.html
-Requires:	%{name}-base = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_auth_form) = %{version}-%{release}
 
 %description mod_auth_form
@@ -599,8 +599,8 @@ Summary:	Apache module that allows "anonymous" user access to authenticated area
 Summary(pl.UTF-8):	Moduł Apache'a umożliwiający dostęp anonimowych użytkowników do stref uwierzytelnianych
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_authn_anon.html
-Requires:	%{name}-base = %{version}-%{release}
-Requires:	%{name}-mod_authn_core = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
+Requires:	%{name}-mod_authn_core%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_authn_anon) = %{version}-%{release}
 # compat
 Provides:	apache(mod_auth_anon) = %{version}-%{release}
@@ -625,7 +625,7 @@ Summary:	Apache module that provides core authentication capabilieties
 Summary(pl.UTF-8):	Moduł Apache'a udostępniający podstawowe funkcje uwierzytelniające
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_authn_core.html
-Requires:	%{name}-base = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_authn_core) = %{version}-%{release}
 Provides:	apache(mod_authn_default) = %{version}-%{release}
 Obsoletes:	apache-mod_authn_default < %{version}-%{release}
@@ -646,9 +646,9 @@ Summary:	Apache module that allows user authentication using an SQL
 Summary(pl.UTF-8):	Moduł Apache'a umożliwiający uwierzytelnianie użytkowników przy użyciu tabel SQL
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_authn_dbd.html
-Requires:	%{name}-base = %{version}-%{release}
-Requires:	%{name}-mod_authn_core = %{version}-%{release}
-Requires:	%{name}-mod_dbd = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
+Requires:	%{name}-mod_authn_core%{?_isa} = %{version}-%{release}
+Requires:	%{name}-mod_dbd%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_authn_dbd) = %{version}-%{release}
 
 %description mod_authn_dbd
@@ -666,8 +666,8 @@ Summary:	Apache module that allows user authentication using DBM files
 Summary(pl.UTF-8):	Moduł Apache'a umożliwiający uwierzytelnianie użytkowników przy użyciu plików DBM
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_authn_dbm.html
-Requires:	%{name}-base = %{version}-%{release}
-Requires:	%{name}-mod_authn_core = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
+Requires:	%{name}-mod_authn_core%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_authn_dbm) = %{version}-%{release}
 
 %description mod_authn_dbm
@@ -685,8 +685,8 @@ Summary:	Apache module that allows user authentication using text files
 Summary(pl.UTF-8):	Moduł Apache'a umożliwiający uwierzytelnianie użytkowników poprzez pliki tekstowe
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_authn_file.html
-Requires:	%{name}-base = %{version}-%{release}
-Requires:	%{name}-mod_authn_core = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
+Requires:	%{name}-mod_authn_core%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_authn_file) = %{version}-%{release}
 
 %description mod_authn_file
@@ -704,8 +704,8 @@ Summary:	Manages a cache of authentication credentials to relieve the load on ba
 Summary(pl.UTF-8):	Zarządzanie pamięcią podręczną uwierzytelniania w celu odciążenia backendów
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_authn_socache.html
-Requires:	%{name}-base = %{version}-%{release}
-Requires:	%{name}-mod_authn_core = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
+Requires:	%{name}-mod_authn_core%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_authn_socache) = %{version}-%{release}
 
 %description mod_authn_socache
@@ -722,10 +722,10 @@ Summary:	Apache module that allows an LDAP directory to be used to store the dat
 Summary(pl.UTF-8):	Moduł Apache'a umożliwiający przechowywanie danych dla uwierzytelnienia HTTP Basic w bazie LDAP
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_authnz_ldap.html
-Requires:	%{name}-base = %{version}-%{release}
-Requires:	%{name}-mod_authn_core = %{version}-%{release}
-Requires:	%{name}-mod_ldap = %{version}-%{release}
-Requires:	apr-util-ldap >= %{apr_util_ver}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
+Requires:	%{name}-mod_authn_core%{?_isa} = %{version}-%{release}
+Requires:	%{name}-mod_ldap%{?_isa} = %{version}-%{release}
+Requires:	apr-util-ldap%{?_isa} >= %{apr_util_ver}
 Provides:	apache(mod_authnz_ldap) = %{version}-%{release}
 # compat
 Provides:	apache(mod_auth_ldap) = %{version}-%{release}
@@ -745,7 +745,7 @@ Summary:	Apache module that provides core authorization capabilities
 Summary(pl.UTF-8):	Moduł Apache'a udostępniający podstawowe funkcje autoryzujące
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_authz_core.html
-Requires:	%{name}-base = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_authz_core) = %{version}-%{release}
 Provides:	apache(mod_authz_default) = %{version}-%{release}
 Obsoletes:	apache-mod_authz_default < %{version}-%{release}
@@ -773,9 +773,9 @@ Summary:	Group Authorization and Login using SQL
 Summary(pl.UTF-8):	Grupowa autoryzacja i logowanie przy użyciu SQL
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_authz_dbd.html
-Requires:	%{name}-base = %{version}-%{release}
-Requires:	%{name}-mod_authz_core = %{version}-%{release}
-Requires:	%{name}-mod_dbd = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
+Requires:	%{name}-mod_authz_core%{?_isa} = %{version}-%{release}
+Requires:	%{name}-mod_dbd%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_authz_dbd) = %{version}-%{release}
 
 %description mod_authz_dbd
@@ -813,8 +813,8 @@ Summary:	Apache module that allows group authorization using DBM files
 Summary(pl.UTF-8):	Moduł Apache'a umożliwiający uwierzytelnianie grup z użyciem plików DBM
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_authz_dbm.html
-Requires:	%{name}-base = %{version}-%{release}
-Requires:	%{name}-mod_authz_core = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
+Requires:	%{name}-mod_authz_core%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_authz_dbm) = %{version}-%{release}
 
 %description mod_authz_dbm
@@ -832,8 +832,8 @@ Summary:	Apache module that allows group authorization using plaintext files
 Summary(pl.UTF-8):	Moduł Apache'a umożliwiający autoryzację grup przy użyciu plików tekstowych
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_authz_groupfile.html
-Requires:	%{name}-base = %{version}-%{release}
-Requires:	%{name}-mod_authz_core = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
+Requires:	%{name}-mod_authz_core%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_authz_groupfile) = %{version}-%{release}
 
 %description mod_authz_groupfile
@@ -851,8 +851,8 @@ Summary:	Apache module that allows group authorizations based on host (name or I
 Summary(pl.UTF-8):	Moduł Apache'a umożliwiający autoryzację grup w oparcu o host (nazwę lub IP)
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_authz_host.html
-Requires:	%{name}-base = %{version}-%{release}
-Requires:	%{name}-mod_authz_core = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
+Requires:	%{name}-mod_authz_core%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_authz_host) = %{version}-%{release}
 # for apache < 2.2.0
 Provides:	apache(mod_access) = %{version}-%{release}
@@ -877,8 +877,8 @@ Summary:	Apache module that allows authorization based on file ownership
 Summary(pl.UTF-8):	Moduł Apache'a umożliwiający autoryzacje w oparciu o własność plików
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/en/mod/mod_authz_owner.html
-Requires:	%{name}-base = %{version}-%{release}
-Requires:	%{name}-mod_authz_core = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
+Requires:	%{name}-mod_authz_core%{?_isa} = %{version}-%{release}
 #Requires:	any-auth-module
 Provides:	apache(mod_authz_owner) = %{version}-%{release}
 
@@ -902,8 +902,8 @@ Summary:	Apache module that allows user authorization
 Summary(pl.UTF-8):	Moduł Apache'a umożliwiający autoryzację użytkowników
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/en/mod/mod_authz_user.html
-Requires:	%{name}-base = %{version}-%{release}
-Requires:	%{name}-mod_authz_core = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
+Requires:	%{name}-mod_authz_core%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_authz_user) = %{version}-%{release}
 
 %description mod_authz_user
@@ -919,8 +919,8 @@ Summary:	Apache module - display index of files
 Summary(pl.UTF-8):	Moduł Apache'a do wyświetlania indeksu plików
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/en/mod/mod_autoindex.html
-Requires:	%{name}-base = %{version}-%{release}
-Requires:	%{name}-mod_alias = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
+Requires:	%{name}-mod_alias%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_autoindex) = %{version}-%{release}
 
 %description mod_autoindex
@@ -935,8 +935,8 @@ Summary:	Apache module: compress content via Brotli before it is delivered to th
 Summary(pl.UTF-8):	Moduł Apache'a kompresujący treść przy użyciu formatu Brotli przed wysłaniem do klienta
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_brotli.html
-Requires:	%{name}-base = %{version}-%{release}
-Requires:	libbrotli >= 0.6.0
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
+Requires:	libbrotli%{?_isa} >= 0.6.0
 Provides:	apache(mod_brotli) = %{version}-%{release}
 
 %description mod_brotli
@@ -953,7 +953,7 @@ kompresji brotli przed wysłaniem przez sieć do klienta.
 Summary:	Buckets manipulation filter
 Summary(pl.UTF-8):	Dzielenie kubełków po znalezieniu znaku sterującego
 Group:		Networking/Daemons/HTTP
-Requires:	%{name}-base = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_bucketeer) = %{version}-%{release}
 
 %description mod_bucketeer
@@ -967,7 +967,7 @@ Summary:	Support for request buffering
 Summary(pl.UTF-8):	Obsługa buforowania żądań
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_buffer.html
-Requires:	%{name}-base = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_buffer) = %{version}-%{release}
 
 %description mod_buffer
@@ -1009,7 +1009,7 @@ Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/en/mod/mod_cache.html
 Requires(post,preun):	/sbin/chkconfig
 Requires(post,preun,postun):	systemd-units >= 38
-Requires:	%{name}-base = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
 Requires:	rc-scripts
 Requires:	systemd-units >= 38
 Provides:	apache(mod_cache) = %{version}-%{release}
@@ -1033,7 +1033,7 @@ dysku (używane do cache'owania proxy).
 Summary:	Apache output filter that converts all output to upper case
 Summary(pl.UTF-8):	Filtr wyjściowy Apache'a zamieniający wszystkie litery na wielkie
 Group:		Networking/Daemons/HTTP
-Requires:	%{name}-base = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_case_filter) = %{version}-%{release}
 
 %description mod_case_filter
@@ -1047,7 +1047,7 @@ wielkie.
 Summary:	Apache input filter that converts all request body to upper case
 Summary(pl.UTF-8):	Filtr wejściowy Apache'a zamieniający wszystkie litery w żądaniu na wielkie
 Group:		Networking/Daemons/HTTP
-Requires:	%{name}-base = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_case_filter_in) = %{version}-%{release}
 
 %description mod_case_filter_in
@@ -1063,7 +1063,7 @@ Summary:	CERN httpd metafile semantics
 Summary(pl.UTF-8):	Obsługa semantyki metaplików CERN httpd
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/en/mod/mod_cern_meta.html
-Requires:	%{name}-base = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_cern_meta) = %{version}-%{release}
 
 %description mod_cern_meta
@@ -1089,9 +1089,9 @@ Summary:	Execution of CGI scripts
 Summary(pl.UTF-8):	Uruchamianie skryptów CGI
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/en/mod/mod_cgi.html
-Requires:	%{name}-base = %{version}-%{release}
-Requires:	%{name}-mod_alias = %{version}-%{release}
-Suggests:	%{name}-suexec = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
+Requires:	%{name}-mod_alias%{?_isa} = %{version}-%{release}
+Suggests:	%{name}-suexec%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_cgi) = %{version}-%{release}
 Provides:	webserver(cgi)
 
@@ -1124,8 +1124,8 @@ Summary:	Execution of CGI scripts using an external CGI daemon
 Summary(pl.UTF-8):	Uruchamianie zewnętrznych skryptów CGI za pomocą daemona CGI
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/en/mod/mod_cgid.html
-Requires:	%{name}-base = %{version}-%{release}
-Requires:	%{name}-mod_alias = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
+Requires:	%{name}-mod_alias%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_cgid) = %{version}-%{release}
 Provides:	webserver(cgi)
 
@@ -1152,7 +1152,7 @@ Summary:	Specify character set translation or recoding
 Summary(pl.UTF-8):	Translacja lub przekodowywanie znaków
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/en/mod/mod_charset_lite.html
-Requires:	%{name}-base = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_charset_lite) = %{version}-%{release}
 
 %description mod_charset_lite
@@ -1172,7 +1172,7 @@ Summary:	Convert response body into an RFC2397 data URL
 Summary(pl.UTF-8):	Konwersja ciała odpowiedzi do URL-a danych RFC2397
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_data.html
-Requires:	%{name}-base = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_data) = %{version}-%{release}
 
 %description mod_data
@@ -1199,8 +1199,8 @@ Summary:	Apache module - Distributed Authoring and Versioning
 Summary(pl.UTF-8):	Moduł Apache'a - rozproszone autorstwo i wersjonowanie
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/en/mod/mod_dav.html
-Requires:	%{name}-base = %{version}-%{release}
-Requires:	apr-util-dbm-db >= %{apr_util_ver}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
+Requires:	apr-util-dbm-db%{?_isa} >= %{apr_util_ver}
 Provides:	apache(mod_dav) = %{version}-%{release}
 
 %description mod_dav
@@ -1220,7 +1220,7 @@ Summary:	Manages SQL database connections
 Summary(pl.UTF-8):	Zarządzanie połączeniami z bazą danych SQL
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/en/mod/mod_dbd.html
-Requires:	%{name}-base = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_dbd) = %{version}-%{release}
 
 %description mod_dbd
@@ -1241,8 +1241,8 @@ Summary:	Apache module: Compress content before it is delivered to the client
 Summary(pl.UTF-8):	Moduł Apache'a kompresujący dane przed przesłaniem ich do klienta
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_deflate.html
-Requires:	%{name}-base = %{version}-%{release}
-Requires:	%{name}-mod_filter = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
+Requires:	%{name}-mod_filter%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_deflate) = %{version}-%{release}
 
 %description mod_deflate
@@ -1256,7 +1256,7 @@ Summary:	Send static content at a bandwidth rate limit, defined by the various o
 Summary(pl.UTF-8):	Wysyłanie statycznej treści z ograniczeniem przepustowości
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_dialup.html
-Requires:	%{name}-base = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_dialup) = %{version}-%{release}
 
 %description mod_dialup
@@ -1274,7 +1274,7 @@ Summary:	Apache module for "trailing slash" redirects and serving directory inde
 Summary(pl.UTF-8):	Moduł Apache'a oferujący przekierowania i udostępnianie informacji o zawartości katalogu
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_dir.html
-Requires:	%{name}-base = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_dir) = %{version}-%{release}
 Provides:	webserver(indexfile)
 
@@ -1291,7 +1291,7 @@ Summary:	Dumps all I/O to error log as desired
 Summary(pl.UTF-8):	Zrzucanie całości wejścia/wyjścia do logu błędów
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_dumpio.html
-Requires:	%{name}-base = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_dumpio) = %{version}-%{release}
 
 %description mod_dumpio
@@ -1319,7 +1319,7 @@ Summary:	A simple echo server to illustrate protocol modules
 Summary(pl.UTF-8):	Prosty serwer ocho ilustrujący moduły protokołów
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_echo.html
-Requires:	%{name}-base = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_echo) = %{version}-%{release}
 
 %description mod_echo
@@ -1337,7 +1337,7 @@ Summary:	Modifies the environment which is passed to CGI scripts and SSI pages
 Summary(pl.UTF-8):	Modyfikowanie środowiska przekazywanego skryptom CGI i stronom SSI
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_env.html
-Requires:	%{name}-base = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_env) = %{version}-%{release}
 Provides:	webserver(setenv)
 
@@ -1359,7 +1359,7 @@ Summary:	Apache module which generates Expires HTTP headers
 Summary(pl.UTF-8):	Moduł Apache'a generujący nagłówki HTTP Expires
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_expires.html
-Requires:	%{name}-base = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_expires) = %{version}-%{release}
 Provides:	webserver(expires)
 
@@ -1379,7 +1379,7 @@ Summary:	Pass the response body through an external program before delivery to t
 Summary(pl.UTF-8):	Przekazywanie ciała odpowiedzi do zewnętrznego programu przed przekazaniem klientowi
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_ext_filter.html
-Requires:	%{name}-base = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_ext_filter) = %{version}-%{release}
 
 %description mod_ext_filter
@@ -1426,7 +1426,7 @@ Summary:	Apache module: caches a static list of files in memory
 Summary(pl.UTF-8):	Moduł Apache'a cache'ujący statyczną listę plików w pamięci
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_file_cache.html
-Requires:	%{name}-base = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_file_cache) = %{version}-%{release}
 Obsoletes:	apache-mod_mmap_static < 2
 
@@ -1444,7 +1444,7 @@ Summary:	Context-sensitive smart filter configuration module
 Summary(pl.UTF-8):	Moduł inteligentnej, zależnej od kontekstu konfiguracji filtrów
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_filter.html
-Requires:	%{name}-base = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_filter) = %{version}-%{release}
 
 %description mod_filter
@@ -1464,7 +1464,7 @@ Summary:	Apache module allows for the customization of HTTP response headers
 Summary(pl.UTF-8):	Moduł Apache'a pozwalający na modyfikację nagłówków HTTP
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_headers.html
-Requires:	%{name}-base = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_headers) = %{version}-%{release}
 Provides:	webserver(headers)
 
@@ -1482,9 +1482,9 @@ Summary:	Sends messages with server status to frontend proxy
 Summary(pl.UTF-8):	Wysyłanie wiadomości o stanie serwera do proxy frontendowego
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_heartbeat.html
-Requires:	%{name}-base = %{version}-%{release}
-Requires:	%{name}-mod_status = %{version}-%{release}
-Requires:	%{name}-mod_watchdog = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
+Requires:	%{name}-mod_status%{?_isa} = %{version}-%{release}
+Requires:	%{name}-mod_watchdog%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_heartbeat) = %{version}-%{release}
 
 %description mod_heartbeat
@@ -1509,9 +1509,9 @@ Summary:	Centralized monitor for mod_heartbeat origin servers
 Summary(pl.UTF-8):	Scentralizowany monitor dla serwerów z mod_heartbeat
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_heartmonitor.html
-Requires:	%{name}-base = %{version}-%{release}
-Requires:	%{name}-mod_status = %{version}-%{release}
-Requires:	%{name}-mod_watchdog = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
+Requires:	%{name}-mod_status%{?_isa} = %{version}-%{release}
+Requires:	%{name}-mod_watchdog%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_heartmonitor) = %{version}-%{release}
 
 %description mod_heartmonitor
@@ -1539,8 +1539,8 @@ Summary:	Provide HTTP/2 support for the Apache HTTP Server
 Summary(pl.UTF-8):	Obsługa HTTP/2 dla serwera HTTP Apache
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_http2.html
-Requires:	%{name}-base = %{version}-%{release}
-Requires:	nghttp2-libs >= 1.15.0
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
+Requires:	nghttp2-libs%{?_isa} >= 1.15.0
 Provides:	apache(mod_http2) = %{version}-%{release}
 
 %description mod_http2
@@ -1555,7 +1555,7 @@ Summary:	RFC 1413 ident lookups
 Summary(pl.UTF-8):	Sprawdzanie identyfikacji RFC 1413
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_ident.html
-Requires:	%{name}-base = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_ident) = %{version}-%{release}
 
 %description mod_ident
@@ -1571,7 +1571,7 @@ Summary:	Server-side imagemap processing
 Summary(pl.UTF-8):	Przetwarzanie map obrazów po stronie serwera
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_imagemap.html
-Requires:	%{name}-base = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_imagemap) = %{version}-%{release}
 Provides:	apache-mod_imap
 Obsoletes:	apache-mod_imap < 2.2.0-1
@@ -1593,7 +1593,7 @@ Summary:	Server-parsed html documents (Server Side Includes)
 Summary(pl.UTF-8):	Dokumenty przetwarzane przez serwer (Server Side Includes)
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_include.html
-Requires:	%{name}-base = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_include) = %{version}-%{release}
 
 %description mod_include
@@ -1615,8 +1615,8 @@ Summary:	Apache module with comprehensive overview of the server configuration
 Summary(pl.UTF-8):	Moduł Apache'a udostępniający informacje o serwerze
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_info.html
-Requires:	%{name}-base = %{version}-%{release}
-Requires:	%{name}-mod_authz_host = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
+Requires:	%{name}-mod_authz_host%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_info) = %{version}-%{release}
 
 %description mod_info
@@ -1633,8 +1633,8 @@ Summary:	Pending Request Counting load balancer scheduler algorithm for mod_prox
 Summary(pl.UTF-8):	Algorytm rozkładania ruchu mod_proxy_balancer w oparciu o liczbę żądań do przetworzenia
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_lbmethod_bybusyness.html
-Requires:	%{name}-base = %{version}-%{release}
-Requires:	%{name}-mod_proxy = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
+Requires:	%{name}-mod_proxy%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_lbmethod_bybusyness) = %{version}-%{release}
 
 %description mod_lbmethod_bybusyness
@@ -1651,8 +1651,8 @@ Summary:	Request Counting load balancer scheduler algorithm for mod_proxy_balanc
 Summary(pl.UTF-8):	Algorytm rozkładania ruchu mod_proxy_balancer w oparciu o liczbę żądań
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_lbmethod_byrequests.html
-Requires:	%{name}-base = %{version}-%{release}
-Requires:	%{name}-mod_proxy = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
+Requires:	%{name}-mod_proxy%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_lbmethod_byrequests) = %{version}-%{release}
 
 %description mod_lbmethod_byrequests
@@ -1668,8 +1668,8 @@ Summary:	Weighted Traffic Counting load balancer scheduler algorithm for mod_pro
 Summary(pl.UTF-8):	Algorytm rozkładania ruchu mod_proxy_balancer w oparciu o ważony ruch
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_lbmethod_bytraffic.html
-Requires:	%{name}-base = %{version}-%{release}
-Requires:	%{name}-mod_proxy = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
+Requires:	%{name}-mod_proxy%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_lbmethod_bytraffic) = %{version}-%{release}
 
 %description mod_lbmethod_bytraffic
@@ -1686,8 +1686,8 @@ Summary:	Heartbeat Traffic Counting load balancer scheduler algorithm for mod_pr
 Summary(pl.UTF-8):	Algorytm rozkładania ruchu mod_proxy_balancer w oparciu o ruch i stan serwera
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_lbmethod_heartbeat.html
-Requires:	%{name}-base = %{version}-%{release}
-Requires:	%{name}-mod_proxy = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
+Requires:	%{name}-mod_proxy%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_lbmethod_heartbeat) = %{version}-%{release}
 
 %description mod_lbmethod_heartbeat
@@ -1704,7 +1704,7 @@ Summary:	Apache module for LDAP connection pooling and result caching services f
 Summary(pl.UTF-8):	Moduł Apache'a zarządzający połączeniami z serwerami LDAP
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_ldap.html
-Requires:	%{name}-base = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_ldap) = %{version}-%{release}
 
 %description mod_ldap
@@ -1724,7 +1724,7 @@ Summary:	Logging of the requests made to the server
 Summary(pl.UTF-8):	Logowanie żądań zgłaszanych do serwera
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_log_config.html
-Requires:	%{name}-base = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_log_config) = %{version}-%{release}
 Provides:	webserver(log)
 
@@ -1748,7 +1748,7 @@ Summary:	Additional configurable debug logging
 Summary(pl.UTF-8):	Dodatkowe, konfigurowalne logowanie diagnostyczne
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_log_debug.html
-Requires:	%{name}-base = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_log_debug) = %{version}-%{release}
 
 %description mod_log_debug
@@ -1762,7 +1762,7 @@ Summary:	Forensic Logging of the requests made to the server
 Summary(pl.UTF-8):	Logowanie żadań zgłaszanych do serwera w celu późniejszej analizy
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_log_forensic.html
-Requires:	%{name}-base = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_log_forensic) = %{version}-%{release}
 
 %description mod_log_forensic
@@ -1780,8 +1780,8 @@ Summary:	Logging of input and output bytes per request
 Summary(pl.UTF-8):	Logowanie liczby bajtów wejścia i wyjścia dla zapytań
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_logio.html
-Requires:	%{name}-base = %{version}-%{release}
-Requires:	%{name}-mod_log_config = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
+Requires:	%{name}-mod_log_config%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_logio) = %{version}-%{release}
 
 %description mod_logio
@@ -1805,7 +1805,7 @@ Summary:	Provides Lua hooks into various portions of the HTTP request processing
 Summary(pl.UTF-8):	Zaczepienia Lua do różnych etapów przetwarzania żądań HTTP
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_lua.html
-Requires:	%{name}-base = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_lua) = %{version}-%{release}
 
 %description mod_lua
@@ -1829,7 +1829,7 @@ Summary:	Provides macros within Apache runtime configuration files
 Summary(pl.UTF-8):	Makra wewnątrz klików konfiguracyjnych Apache'a
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_macro.html
-Requires:	%{name}-base = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_macro) = %{version}-%{release}
 
 %description mod_macro
@@ -1849,7 +1849,7 @@ Summary:	Managing certificate provisioning via the ACME protocol
 Summary(pl.UTF-8):	Zarządzanie certyfikatami przez protokół ACME
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_macro.html
-Requires:	%{name}-base = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
 Requires:	apache(mod_watchdog) = %{version}-%{release}
 Provides:	apache(mod_md) = %{version}-%{release}
 
@@ -1872,7 +1872,7 @@ Summary:	Associates the requested filename's extensions with the file's behavior
 Summary(pl.UTF-8):	Wiązanie określonych rozszerzeń plików z zachowaniem i zawartością
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_mime.html
-Requires:	%{name}-base = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
 Requires:	mailcap
 Provides:	apache(mod_mime) = %{version}-%{release}
 Provides:	webserver(mime)
@@ -1900,7 +1900,7 @@ Summary:	Determines the MIME type of a file by looking at a few bytes of its con
 Summary(pl.UTF-8):	Określanie typu MIME pliku poprzez sprawdzanie kilku bajtów jego zawartości
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_mime_magic.html
-Requires:	%{name}-base = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
 Requires:	file
 Provides:	apache(mod_mime_magic) = %{version}-%{release}
 
@@ -1921,8 +1921,8 @@ Summary:	Provides for content negotiation
 Summary(pl.UTF-8):	Moduł do negocjacji treści
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_negotiation.html
-Requires:	%{name}-base = %{version}-%{release}
-Requires:	%{name}-mod_mime = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
+Requires:	%{name}-mod_mime%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_negotiation) = %{version}-%{release}
 
 %description mod_negotiation
@@ -1940,9 +1940,9 @@ Summary:	Apache module with Web proxy
 Summary(pl.UTF-8):	Moduł Apache'a dodający obsługę serwera proxy
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_proxy.html
-Requires:	%{name}-base = %{version}-%{release}
-Requires:	%{name}-mod_authz_host = %{version}-%{release}
-Requires:	%{name}-mod_xml2enc = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
+Requires:	%{name}-mod_authz_host%{?_isa} = %{version}-%{release}
+Requires:	%{name}-mod_xml2enc%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_proxy) = %{version}-%{release}
 
 %description mod_proxy
@@ -1961,7 +1961,7 @@ Summary:	Bandwidth Rate Limiting for Clients
 Summary(pl.UTF-8):	Ograniczanie pasma dla klientów
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_ratelimit.html
-Requires:	%{name}-base = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_ratelimit) = %{version}-%{release}
 
 %description mod_ratelimit
@@ -1979,7 +1979,7 @@ Summary:	Reflect a request body as a response via the output filter stack
 Summary(pl.UTF-8):	Odbijanie ciała żądania jako odpowiedzi poprzez stos filtrów wyjściowych
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_reflector.html
-Requires:	%{name}-base = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_reflector) = %{version}-%{release}
 
 %description mod_reflector
@@ -2001,7 +2001,7 @@ Summary:	Replaces the original client IP address for the connection
 Summary(pl.UTF-8):	Podmiana oryginalnego adresu IP klienta dla połączenia
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_remoteip.html
-Requires:	%{name}-base = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_remoteip) = %{version}-%{release}
 
 %description mod_remoteip
@@ -2040,7 +2040,7 @@ Summary:	Apache module to set timeout and minimum data rate for receiving reques
 Summary(pl.UTF-8):	Moduł Apache'a pozwalający na ustawianie limitu czasu oraz minimalnego transferu danych
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_reqtimeout.html
-Requires:	%{name}-base = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_reqtimeout) = %{version}-%{release}
 
 %description mod_reqtimeout
@@ -2056,7 +2056,7 @@ Summary:	Filters to handle and make available HTTP request bodies
 Summary(pl.UTF-8):	Filtry do obsługi i udostępniania ciał żądań HTTP
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_request.html
-Requires:	%{name}-base = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_request) = %{version}-%{release}
 
 %description mod_request
@@ -2070,7 +2070,7 @@ Summary:	Apache module with rule-based engine for rewrite requested URLs on the 
 Summary(pl.UTF-8):	Moduł Apache'a do "przepisywania" adresów URL w locie
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_rewrite.html
-Requires:	%{name}-base = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_rewrite) = %{version}-%{release}
 Provides:	webserver(rewrite)
 
@@ -2086,7 +2086,7 @@ Summary:	Filter Input (request) and Output (response) content using sed syntax
 Summary(pl.UTF-8):	Filtrowanie treści wejścia (żądań) i wyjścia (odpowiedzi) przy użyciu składni seda
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_sed.html
-Requires:	%{name}-base = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_sed) = %{version}-%{release}
 
 %description mod_sed
@@ -2129,7 +2129,7 @@ Summary:	Session support
 Summary(pl.UTF-8):	Obsługa sesji
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_session.html
-Requires:	%{name}-base = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_session) = %{version}-%{release}
 
 %description mod_session
@@ -2170,8 +2170,8 @@ Summary:	Cookie based session support
 Summary(pl.UTF-8):	Obsługa sesji opartych na ciasteczkach (cookie)
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_session_cookie.html
-Requires:	%{name}-base = %{version}-%{release}
-Requires:	%{name}-mod_session = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
+Requires:	%{name}-mod_session%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_session_cookie) = %{version}-%{release}
 
 %description mod_session_cookie
@@ -2198,9 +2198,9 @@ Summary:	Session encryption support
 Summary(pl.UTF-8):	Obsługa szyfrowania sesji
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_session_crypto.html
-Requires:	%{name}-base = %{version}-%{release}
-Requires:	%{name}-mod_session = %{version}-%{release}
-Requires:	apr-util-crypto-openssl >= %{apr_util_ver}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
+Requires:	%{name}-mod_session%{?_isa} = %{version}-%{release}
+Requires:	apr-util-crypto-openssl%{?_isa} >= %{apr_util_ver}
 Provides:	apache(mod_session_crypto) = %{version}-%{release}
 
 %description mod_session_crypto
@@ -2227,9 +2227,9 @@ Summary:	DBD/SQL based session support
 Summary(pl.UTF-8):	Obsługa sesji opartych na DBD/SQL
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_session_dbd.html
-Requires:	%{name}-base = %{version}-%{release}
-Requires:	%{name}-mod_dbd = %{version}-%{release}
-Requires:	%{name}-mod_session = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
+Requires:	%{name}-mod_dbd%{?_isa} = %{version}-%{release}
+Requires:	%{name}-mod_session%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_session_dbd) = %{version}-%{release}
 
 %description mod_session_dbd
@@ -2261,7 +2261,7 @@ Summary:	Allows the setting of environment variables based on characteristics of
 Summary(pl.UTF-8):	Ustawianie zmiennych środowiskowych w oparciu o charakterystykę żądania
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_setenvif.html
-Requires:	%{name}-base = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_setenvif) = %{version}-%{release}
 
 %description mod_setenvif
@@ -2281,7 +2281,7 @@ Summary:	Slot-based shared memory provider
 Summary(pl.UTF-8):	Moduł zapewniający pamięć dzieloną w oparciu o sloty
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_slotmem_plain.html
-Requires:	%{name}-base = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_slotmem_plain) = %{version}-%{release}
 
 %description mod_slotmem_plain
@@ -2305,7 +2305,7 @@ Summary:	Slot-based shared memory provider
 Summary(pl.UTF-8):	Moduł zapewniający pamięć dzieloną w oparciu o sloty
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_slotmem_shm.html
-Requires:	%{name}-base = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_slotmem_shm) = %{version}-%{release}
 
 %description mod_slotmem_shm
@@ -2331,7 +2331,7 @@ Summary:	DBM based shared object cache provider
 Summary(pl.UTF-8):	Moduł zapewniający współdzieloną pamięć podręczną obiektów w oparciu o DBM
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_socache_dbm.html
-Requires:	%{name}-base = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_socache_dbm) = %{version}-%{release}
 
 %description mod_socache_dbm
@@ -2348,7 +2348,7 @@ Summary:	Memcache based shared object cache provider
 Summary(pl.UTF-8):	Moduł zapewniający współdzieloną pamięć podręczną obiektów w oparciu o memcache
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_socache_memcache.html
-Requires:	%{name}-base = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_socache_memcache) = %{version}-%{release}
 
 %description mod_socache_memcache
@@ -2367,7 +2367,7 @@ Summary:	Redis based shared object cache provider
 Summary(pl.UTF-8):	Moduł zapewniający współdzieloną pamięć podręczną obiektów w oparciu o Redis
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_socache_redis.html
-Requires:	%{name}-base = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_socache_redis) = %{version}-%{release}
 
 %description mod_socache_redis
@@ -2386,7 +2386,7 @@ Summary:	shmcb based shared object cache provider
 Summary(pl.UTF-8):	Moduł zapewniający współdzieloną pamięć podręczną obiektów w oparciu o shmcb
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_socache_shmcb.html
-Requires:	%{name}-base = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_socache_shmcb) = %{version}-%{release}
 
 %description mod_socache_shmcb
@@ -2405,7 +2405,7 @@ Summary:	Attempts to correct mistaken URLs by ignoring capitalization and by all
 Summary(pl.UTF-8):	Próba poprawiania błędnych URL-i poprzez ignorowanie wielkości liter i zezwalanie na jedną literówkę
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_speling.html
-Requires:	%{name}-base = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_speling) = %{version}-%{release}
 
 %description mod_speling
@@ -2437,10 +2437,10 @@ Summary(ru.UTF-8):	Модуль SSL/TLS для веб-сервера Apache
 Epoch:		1
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_ssl.html
-Requires:	%{name}-base = %{version}-%{release}
-Requires:	%{name}-mod_socache_shmcb = %{version}-%{release}
-Requires:	apr-util-dbm-db >= %{apr_util_ver}
-Requires:	openssl >= %{openssl_ver}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
+Requires:	%{name}-mod_socache_shmcb%{?_isa} = %{version}-%{release}
+Requires:	apr-util-dbm-db%{?_isa} >= %{apr_util_ver}
+Requires:	openssl%{?_isa} >= %{openssl_ver}
 Provides:	apache(mod_ssl) = 1:%{version}-%{release}
 
 %description mod_ssl
@@ -2462,8 +2462,8 @@ Summary:	Server status report module for Apache
 Summary(pl.UTF-8):	Moduł udostępniający informacje statystyczne z serwera Apache
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_status.html
-Requires:	%{name}-base = %{version}-%{release}
-Requires:	%{name}-mod_authz_host = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
+Requires:	%{name}-mod_authz_host%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_status) = %{version}-%{release}
 
 %description mod_status
@@ -2482,7 +2482,7 @@ Summary:	Substitute module for Apache
 Summary(pl.UTF-8):	Moduł pozwalający na znajdywanie i zastępowanie wyjścia dla serwera Apache
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_substitute.html
-Requires:	%{name}-base = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_substitute) = %{version}-%{release}
 
 %description mod_substitute
@@ -2498,7 +2498,7 @@ Summary:	Apache module which provides a magic token for each request
 Summary(pl.UTF-8):	Moduł Apache'a nadający każdemu zapytaniu unikalny token
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_unique_id.html
-Requires:	%{name}-base = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_unique_id) = %{version}-%{release}
 
 %description mod_unique_id
@@ -2521,8 +2521,8 @@ Summary:	User-specific directories
 Summary(pl.UTF-8):	Katalogi specyficzne dla użytkowników
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_userdir.html
-Requires:	%{name}-base = %{version}-%{release}
-Requires:	%{name}-mod_authz_host = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
+Requires:	%{name}-mod_authz_host%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_userdir) = %{version}-%{release}
 
 %description mod_userdir
@@ -2538,7 +2538,7 @@ Summary:	Apache module for user tracking using cookies
 Summary(pl.UTF-8):	Moduł Apache'a służący do śledzenia "ciasteczek"
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_usertrack.html
-Requires:	%{name}-base = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_usertrack) = %{version}-%{release}
 
 %description mod_usertrack
@@ -2555,7 +2555,7 @@ Summary:	Version dependent configuration
 Summary(pl.UTF-8):	Konfiguracja zależna od wersji
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_version.html
-Requires:	%{name}-base = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_version) = %{version}-%{release}
 
 %description mod_version
@@ -2577,7 +2577,7 @@ Summary:	Apache module for dynamically configured mass virtual hosting
 Summary(pl.UTF-8):	Moduł Apache'a dodający obsługę hostów wirtualnych
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_vhost_alias.html
-Requires:	%{name}-base = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_vhost_alias) = %{version}-%{release}
 
 %description mod_vhost_alias
@@ -2593,7 +2593,7 @@ Summary:	Infrastructure for other modules to periodically run tasks
 Summary(pl.UTF-8):	Infrastruktura do cyklicznego uruchamiania zadań przez inne moduły
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_watchdog.html
-Requires:	%{name}-base = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_watchdog) = %{version}-%{release}
 
 %description mod_watchdog
@@ -2621,7 +2621,7 @@ Summary:	Enhanced charset/internationalisation support for libxml2-based filter 
 Summary(pl.UTF-8):	Rozszerzona obsługa zestawów znaków/umiędzynarodowienia dla modułów filtrów opartych na libxml2
 Group:		Networking/Daemons/HTTP
 URL:		http://httpd.apache.org/docs/2.4/mod/mod_xml2enc.html
-Requires:	%{name}-base = %{version}-%{release}
+Requires:	%{name}-base%{?_isa} = %{version}-%{release}
 Provides:	apache(mod_xml2enc) = %{version}-%{release}
 
 %description mod_xml2enc
@@ -3325,11 +3325,11 @@ fi
 %dir %{docroot}/html
 %dir %{docroot}/vhosts
 %{docroot}/icons
-%attr(755,root,root) %{_libexecdir}/mod_mpm_event.so
-%attr(755,root,root) %{_libexecdir}/mod_mpm_prefork.so
-%attr(755,root,root) %{_libexecdir}/mod_mpm_worker.so
-%attr(755,root,root) %{_libexecdir}/mod_systemd.so
-%attr(755,root,root) %{_libexecdir}/mod_unixd.so
+%{_libexecdir}/mod_mpm_event.so
+%{_libexecdir}/mod_mpm_prefork.so
+%{_libexecdir}/mod_mpm_worker.so
+%{_libexecdir}/mod_systemd.so
+%{_libexecdir}/mod_unixd.so
 
 %files doc -f manual.files
 %defattr(644,root,root,755)
@@ -3344,8 +3344,8 @@ fi
 %defattr(644,root,root,755)
 %attr(4755,root,root) %{_sbindir}/suexec
 %attr(755,root,root) %{_sbindir}/suexec.fcgi
-%attr(755,root,root) %{_libexecdir}/mod_suexec.so
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_suexec.conf
+%{_libexecdir}/mod_suexec.so
 %{_mandir}/man8/suexec.8*
 
 %files index
@@ -3355,14 +3355,14 @@ fi
 %files tools
 %defattr(644,root,root,755)
 %attr(755,root,root) %{_bindir}/ab
-%attr(755,root,root) %{_sbindir}/apachectl
 %attr(755,root,root) %{_bindir}/htdigest
 %attr(755,root,root) %{_bindir}/logresolve
+%attr(755,root,root) %{_sbindir}/apachectl
 %attr(755,root,root) %{_sbindir}/rotatelogs
 %{_mandir}/man1/ab.1*
-%{_mandir}/man8/apachectl.8*
 %{_mandir}/man1/htdigest.1*
 %{_mandir}/man1/logresolve.1*
+%{_mandir}/man8/apachectl.8*
 %{_mandir}/man8/rotatelogs.8*
 
 %files devel
@@ -3380,27 +3380,27 @@ fi
 %files mod_access_compat
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_access_compat.conf
-%attr(755,root,root) %{_libexecdir}/mod_access_compat.so
+%{_libexecdir}/mod_access_compat.so
 
 %files mod_actions
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_actions.conf
-%attr(755,root,root) %{_libexecdir}/mod_actions.so
+%{_libexecdir}/mod_actions.so
 
 %files mod_alias
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_alias.conf
-%attr(755,root,root) %{_libexecdir}/mod_alias.so
+%{_libexecdir}/mod_alias.so
 
 %files mod_allowmethods
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_allowmethods.conf
-%attr(755,root,root) %{_libexecdir}/mod_allowmethods.so
+%{_libexecdir}/mod_allowmethods.so
 
 %files mod_asis
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_asis.conf
-%attr(755,root,root) %{_libexecdir}/mod_asis.so
+%{_libexecdir}/mod_asis.so
 
 %files mod_auth
 %defattr(644,root,root,755)
@@ -3408,7 +3408,7 @@ fi
 %files mod_auth_basic
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_auth_basic.conf
-%attr(755,root,root) %{_libexecdir}/mod_auth_basic.so
+%{_libexecdir}/mod_auth_basic.so
 
 %files mod_auth_dbm
 %defattr(644,root,root,755)
@@ -3416,456 +3416,456 @@ fi
 %files mod_auth_digest
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_auth_digest.conf
-%attr(755,root,root) %{_libexecdir}/mod_auth_digest.so
+%{_libexecdir}/mod_auth_digest.so
 
 %files mod_auth_form
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_auth_form.conf
-%attr(755,root,root) %{_libexecdir}/mod_auth_form.so
+%{_libexecdir}/mod_auth_form.so
 
 %files mod_authn_core
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_authn_core.conf
-%attr(755,root,root) %{_libexecdir}/mod_authn_core.so
+%{_libexecdir}/mod_authn_core.so
 
 %files mod_authn_anon
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_authn_anon.conf
-%attr(755,root,root) %{_libexecdir}/mod_authn_anon.so
+%{_libexecdir}/mod_authn_anon.so
 
 %files mod_authn_dbd
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_authn_dbd.conf
-%attr(755,root,root) %{_libexecdir}/mod_authn_dbd.so
+%{_libexecdir}/mod_authn_dbd.so
 
 %files mod_authn_dbm
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_authn_dbm.conf
-%attr(755,root,root) %{_libexecdir}/mod_authn_dbm.so
+%{_libexecdir}/mod_authn_dbm.so
 
 %files mod_authn_file
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_authn_file.conf
-%attr(755,root,root) %{_libexecdir}/mod_authn_file.so
+%{_libexecdir}/mod_authn_file.so
 
 %files mod_authn_socache
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_authn_socache.conf
-%attr(755,root,root) %{_libexecdir}/mod_authn_socache.so
+%{_libexecdir}/mod_authn_socache.so
 
 %if %{with ldap}
 %files mod_authnz_ldap
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_authnz_ldap.conf
-%attr(755,root,root) %{_libexecdir}/mod_authnz_ldap.so
+%{_libexecdir}/mod_authnz_ldap.so
 %endif
 
 %files mod_authz_core
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_authz_core.conf
-%attr(755,root,root) %{_libexecdir}/mod_authz_core.so
+%{_libexecdir}/mod_authz_core.so
 
 %files mod_authz_dbd
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_authz_dbd.conf
-%attr(755,root,root) %{_libexecdir}/mod_authz_dbd.so
+%{_libexecdir}/mod_authz_dbd.so
 
 %files mod_authz_dbm
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_authz_dbm.conf
-%attr(755,root,root) %{_libexecdir}/mod_authz_dbm.so
+%{_libexecdir}/mod_authz_dbm.so
 
 %files mod_authz_groupfile
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_authz_groupfile.conf
-%attr(755,root,root) %{_libexecdir}/mod_authz_groupfile.so
+%{_libexecdir}/mod_authz_groupfile.so
 
 %files mod_authz_host
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_authz_host.conf
-%attr(755,root,root) %{_libexecdir}/mod_authz_host.so
+%{_libexecdir}/mod_authz_host.so
 
 %files mod_authz_owner
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_authz_owner.conf
-%attr(755,root,root) %{_libexecdir}/mod_authz_owner.so
+%{_libexecdir}/mod_authz_owner.so
 
 %files mod_authz_user
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_authz_user.conf
-%attr(755,root,root) %{_libexecdir}/mod_authz_user.so
+%{_libexecdir}/mod_authz_user.so
 
 %files mod_autoindex
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_autoindex.conf
-%attr(755,root,root) %{_libexecdir}/mod_autoindex.so
+%{_libexecdir}/mod_autoindex.so
 
 %files mod_brotli
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_brotli.conf
-%attr(755,root,root) %{_libexecdir}/mod_brotli.so
+%{_libexecdir}/mod_brotli.so
 
 %if %{with bucketeer}
 %files mod_bucketeer
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_bucketeer.conf
-%attr(755,root,root) %{_libexecdir}/mod_bucketeer.so
+%{_libexecdir}/mod_bucketeer.so
 %endif
 
 %files mod_buffer
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_buffer.conf
-%attr(755,root,root) %{_libexecdir}/mod_buffer.so
+%{_libexecdir}/mod_buffer.so
 
 %files mod_cache
 %defattr(644,root,root,755)
+%attr(755,root,root) %{_sbindir}/htcacheclean
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_cache.conf
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) /etc/sysconfig/htcacheclean
 %attr(754,root,root) /etc/rc.d/init.d/htcacheclean
 %{systemdunitdir}/htcacheclean.service
-%attr(755,root,root) %{_sbindir}/htcacheclean
-%attr(755,root,root) %{_libexecdir}/mod_cache.so
-%attr(755,root,root) %{_libexecdir}/mod_cache_disk.so
-%attr(755,root,root) %{_libexecdir}/mod_cache_socache.so
+%{_libexecdir}/mod_cache.so
+%{_libexecdir}/mod_cache_disk.so
+%{_libexecdir}/mod_cache_socache.so
 %{_mandir}/man8/htcacheclean.8*
 %dir %attr(770,root,http) /var/cache/httpd/mod_cache_disk
 
 %files mod_case_filter
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_case_filter.conf
-%attr(755,root,root) %{_libexecdir}/mod_case_filter.so
+%{_libexecdir}/mod_case_filter.so
 
 %files mod_case_filter_in
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_case_filter_in.conf
-%attr(755,root,root) %{_libexecdir}/mod_case_filter_in.so
+%{_libexecdir}/mod_case_filter_in.so
 
 %files mod_cern_meta
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_cern_meta.conf
-%attr(755,root,root) %{_libexecdir}/mod_cern_meta.so
+%{_libexecdir}/mod_cern_meta.so
 
 %files mod_cgi
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_cgi.conf
-%attr(755,root,root) %{_libexecdir}/mod_cgi.so
+%{_libexecdir}/mod_cgi.so
 
 %files mod_cgid
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_cgid.conf
-%attr(755,root,root) %{_libexecdir}/mod_cgid.so
+%{_libexecdir}/mod_cgid.so
 
 %files mod_charset_lite
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_charset_lite.conf
-%attr(755,root,root) %{_libexecdir}/mod_charset_lite.so
+%{_libexecdir}/mod_charset_lite.so
 
 %files mod_data
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_data.conf
-%attr(755,root,root) %{_libexecdir}/mod_data.so
+%{_libexecdir}/mod_data.so
 
 %files mod_dav
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_dav.conf
-%attr(755,root,root) %{_libexecdir}/mod_dav*.so
+%{_libexecdir}/mod_dav*.so
 %dir %attr(770,root,http) /var/lock/mod_dav
 %{systemdtmpfilesdir}/%{name}-mod_dav.conf
 
 %files mod_dbd
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_dbd.conf
-%attr(755,root,root) %{_libexecdir}/mod_dbd.so
+%{_libexecdir}/mod_dbd.so
 
 %files mod_deflate
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_deflate.conf
-%attr(755,root,root) %{_libexecdir}/mod_deflate.so
+%{_libexecdir}/mod_deflate.so
 
 %files mod_dialup
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_dialup.conf
-%attr(755,root,root) %{_libexecdir}/mod_dialup.so
+%{_libexecdir}/mod_dialup.so
 
 %files mod_dir
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_dir.conf
-%attr(755,root,root) %{_libexecdir}/mod_dir.so
+%{_libexecdir}/mod_dir.so
 
 %files mod_dumpio
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_dumpio.conf
-%attr(755,root,root) %{_libexecdir}/mod_dumpio.so
+%{_libexecdir}/mod_dumpio.so
 
 %files mod_echo
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_echo.conf
-%attr(755,root,root) %{_libexecdir}/mod_echo.so
+%{_libexecdir}/mod_echo.so
 
 %files mod_env
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_env.conf
-%attr(755,root,root) %{_libexecdir}/mod_env.so
+%{_libexecdir}/mod_env.so
 
 %files mod_expires
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_expires.conf
-%attr(755,root,root) %{_libexecdir}/mod_expires.so
+%{_libexecdir}/mod_expires.so
 
 %files mod_ext_filter
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_ext_filter.conf
-%attr(755,root,root) %{_libexecdir}/mod_ext_filter.so
+%{_libexecdir}/mod_ext_filter.so
 
 %files mod_file_cache
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_file_cache.conf
-%attr(755,root,root) %{_libexecdir}/mod_file_cache.so
+%{_libexecdir}/mod_file_cache.so
 
 %files mod_filter
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_filter.conf
-%attr(755,root,root) %{_libexecdir}/mod_filter.so
+%{_libexecdir}/mod_filter.so
 
 %files mod_headers
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_headers.conf
-%attr(755,root,root) %{_libexecdir}/mod_headers.so
+%{_libexecdir}/mod_headers.so
 
 %files mod_heartbeat
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_heartbeat.conf
-%attr(755,root,root) %{_libexecdir}/mod_heartbeat.so
+%{_libexecdir}/mod_heartbeat.so
 
 %files mod_heartmonitor
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_heartmonitor.conf
-%attr(755,root,root) %{_libexecdir}/mod_heartmonitor.so
+%{_libexecdir}/mod_heartmonitor.so
 
 %if %{with http2}
 %files mod_http2
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_http2.conf
-%attr(755,root,root) %{_libexecdir}/mod_http2.so
+%{_libexecdir}/mod_http2.so
 %endif
 
 %files mod_ident
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_ident.conf
-%attr(755,root,root) %{_libexecdir}/mod_ident.so
+%{_libexecdir}/mod_ident.so
 
 %files mod_imagemap
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_imagemap.conf
-%attr(755,root,root) %{_libexecdir}/mod_imagemap.so
+%{_libexecdir}/mod_imagemap.so
 
 %files mod_include
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_include.conf
-%attr(755,root,root) %{_libexecdir}/mod_include.so
+%{_libexecdir}/mod_include.so
 
 %files mod_info
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_info.conf
-%attr(755,root,root) %{_libexecdir}/mod_info.so
+%{_libexecdir}/mod_info.so
 
 %files mod_lbmethod_bybusyness
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_lbmethod_bybusyness.conf
-%attr(755,root,root) %{_libexecdir}/mod_lbmethod_bybusyness.so
+%{_libexecdir}/mod_lbmethod_bybusyness.so
 
 %files mod_lbmethod_byrequests
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_lbmethod_byrequests.conf
-%attr(755,root,root) %{_libexecdir}/mod_lbmethod_byrequests.so
+%{_libexecdir}/mod_lbmethod_byrequests.so
 
 %files mod_lbmethod_bytraffic
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_lbmethod_bytraffic.conf
-%attr(755,root,root) %{_libexecdir}/mod_lbmethod_bytraffic.so
+%{_libexecdir}/mod_lbmethod_bytraffic.so
 
 %files mod_lbmethod_heartbeat
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_lbmethod_heartbeat.conf
-%attr(755,root,root) %{_libexecdir}/mod_lbmethod_heartbeat.so
+%{_libexecdir}/mod_lbmethod_heartbeat.so
 
 %if %{with ldap}
 %files mod_ldap
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_ldap.conf
-%attr(755,root,root) %{_libexecdir}/mod_ldap.so
+%{_libexecdir}/mod_ldap.so
 %endif
 
 %files mod_log_config
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libexecdir}/mod_log_config.so
+%{_libexecdir}/mod_log_config.so
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_log_config.conf
 
 %files mod_log_debug
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_log_debug.conf
-%attr(755,root,root) %{_libexecdir}/mod_log_debug.so
+%{_libexecdir}/mod_log_debug.so
 
 %files mod_log_forensic
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_log_forensic.conf
-%attr(755,root,root) %{_libexecdir}/mod_log_forensic.so
+%{_libexecdir}/mod_log_forensic.so
 
 %files mod_logio
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_logio.conf
-%attr(755,root,root) %{_libexecdir}/mod_logio.so
+%{_libexecdir}/mod_logio.so
 
 %files mod_lua
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_lua.conf
-%attr(755,root,root) %{_libexecdir}/mod_lua.so
+%{_libexecdir}/mod_lua.so
 
 %files mod_macro
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_macro.conf
-%attr(755,root,root) %{_libexecdir}/mod_macro.so
+%{_libexecdir}/mod_macro.so
 
 %files mod_md
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_md.conf
-%attr(755,root,root) %{_libexecdir}/mod_md.so
-%attr(710,root,http) %dir /var/lib/httpd/md
 %{_sysconfdir}/md
+%{_libexecdir}/mod_md.so
+%attr(710,root,http) %dir /var/lib/httpd/md
 
 %files mod_mime
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libexecdir}/mod_mime.so
+%{_libexecdir}/mod_mime.so
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_mime.conf
 
 %files mod_mime_magic
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_mime_magic.conf
-%attr(755,root,root) %{_libexecdir}/mod_mime_magic.so
+%{_libexecdir}/mod_mime_magic.so
 
 %files mod_negotiation
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_negotiation.conf
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_languages.conf
-%attr(755,root,root) %{_libexecdir}/mod_negotiation.so
+%{_libexecdir}/mod_negotiation.so
 
 %files mod_proxy
 %defattr(644,root,root,755)
 %attr(755,root,root) %{_sbindir}/fcgistarter
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_proxy.conf
-%attr(755,root,root) %{_libexecdir}/mod_proxy_ajp.so
-%attr(755,root,root) %{_libexecdir}/mod_proxy_balancer.so
-%attr(755,root,root) %{_libexecdir}/mod_proxy_connect.so
-%attr(755,root,root) %{_libexecdir}/mod_proxy_express.so
-%attr(755,root,root) %{_libexecdir}/mod_proxy_fcgi.so
-%attr(755,root,root) %{_libexecdir}/mod_proxy_fdpass.so
-%attr(755,root,root) %{_libexecdir}/mod_proxy_ftp.so
-%attr(755,root,root) %{_libexecdir}/mod_proxy_hcheck.so
-%attr(755,root,root) %{_libexecdir}/mod_proxy_html.so
-%attr(755,root,root) %{_libexecdir}/mod_proxy_http.so
-%attr(755,root,root) %{_libexecdir}/mod_proxy_http2.so
-%attr(755,root,root) %{_libexecdir}/mod_proxy_scgi.so
-%attr(755,root,root) %{_libexecdir}/mod_proxy_uwsgi.so
-%attr(755,root,root) %{_libexecdir}/mod_proxy_wstunnel.so
-%attr(755,root,root) %{_libexecdir}/mod_proxy.so
+%{_libexecdir}/mod_proxy.so
+%{_libexecdir}/mod_proxy_ajp.so
+%{_libexecdir}/mod_proxy_balancer.so
+%{_libexecdir}/mod_proxy_connect.so
+%{_libexecdir}/mod_proxy_express.so
+%{_libexecdir}/mod_proxy_fcgi.so
+%{_libexecdir}/mod_proxy_fdpass.so
+%{_libexecdir}/mod_proxy_ftp.so
+%{_libexecdir}/mod_proxy_hcheck.so
+%{_libexecdir}/mod_proxy_html.so
+%{_libexecdir}/mod_proxy_http.so
+%{_libexecdir}/mod_proxy_http2.so
+%{_libexecdir}/mod_proxy_scgi.so
+%{_libexecdir}/mod_proxy_uwsgi.so
+%{_libexecdir}/mod_proxy_wstunnel.so
 %{_mandir}/man8/fcgistarter.8*
 
 %files mod_ratelimit
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_ratelimit.conf
-%attr(755,root,root) %{_libexecdir}/mod_ratelimit.so
+%{_libexecdir}/mod_ratelimit.so
 
 %files mod_reflector
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_reflector.conf
-%attr(755,root,root) %{_libexecdir}/mod_reflector.so
+%{_libexecdir}/mod_reflector.so
 
 %files mod_remoteip
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_remoteip.conf
-%attr(755,root,root) %{_libexecdir}/mod_remoteip.so
+%{_libexecdir}/mod_remoteip.so
 
 %files mod_reqtimeout
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libexecdir}/mod_reqtimeout.so
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_reqtimeout.conf
+%{_libexecdir}/mod_reqtimeout.so
 
 %files mod_request
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_request.conf
-%attr(755,root,root) %{_libexecdir}/mod_request.so
+%{_libexecdir}/mod_request.so
 
 %files mod_rewrite
 %defattr(644,root,root,755)
 %attr(755,root,root) %{_bindir}/httxt2dbm
-%attr(755,root,root) %{_libexecdir}/mod_rewrite.so
+%{_libexecdir}/mod_rewrite.so
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_rewrite.conf
 %{_mandir}/man1/httxt2dbm.1*
 
 %files mod_sed
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_sed.conf
-%attr(755,root,root) %{_libexecdir}/mod_sed.so
+%{_libexecdir}/mod_sed.so
 
 %files mod_session
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_session.conf
-%attr(755,root,root) %{_libexecdir}/mod_session.so
+%{_libexecdir}/mod_session.so
 
 %files mod_session_cookie
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_session_cookie.conf
-%attr(755,root,root) %{_libexecdir}/mod_session_cookie.so
+%{_libexecdir}/mod_session_cookie.so
 
 %files mod_session_crypto
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_session_crypto.conf
-%attr(755,root,root) %{_libexecdir}/mod_session_crypto.so
+%{_libexecdir}/mod_session_crypto.so
 
 %files mod_session_dbd
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_session_dbd.conf
-%attr(755,root,root) %{_libexecdir}/mod_session_dbd.so
+%{_libexecdir}/mod_session_dbd.so
 
 %files mod_setenvif
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_setenvif.conf
-%attr(755,root,root) %{_libexecdir}/mod_setenvif.so
+%{_libexecdir}/mod_setenvif.so
 
 %files mod_slotmem_plain
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_slotmem_plain.conf
-%attr(755,root,root) %{_libexecdir}/mod_slotmem_plain.so
+%{_libexecdir}/mod_slotmem_plain.so
 
 %files mod_slotmem_shm
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_slotmem_shm.conf
-%attr(755,root,root) %{_libexecdir}/mod_slotmem_shm.so
+%{_libexecdir}/mod_slotmem_shm.so
 
 %files mod_socache_dbm
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_socache_dbm.conf
-%attr(755,root,root) %{_libexecdir}/mod_socache_dbm.so
+%{_libexecdir}/mod_socache_dbm.so
 
 %files mod_socache_memcache
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_socache_memcache.conf
-%attr(755,root,root) %{_libexecdir}/mod_socache_memcache.so
+%{_libexecdir}/mod_socache_memcache.so
 
 %files mod_socache_redis
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_socache_redis.conf
-%attr(755,root,root) %{_libexecdir}/mod_socache_redis.so
+%{_libexecdir}/mod_socache_redis.so
 
 %files mod_socache_shmcb
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_socache_shmcb.conf
-%attr(755,root,root) %{_libexecdir}/mod_socache_shmcb.so
+%{_libexecdir}/mod_socache_shmcb.so
 
 %files mod_speling
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_speling.conf
-%attr(755,root,root) %{_libexecdir}/mod_speling.so
+%{_libexecdir}/mod_speling.so
 
 %if %{with ssl}
 %files mod_ssl
@@ -3873,53 +3873,53 @@ fi
 %attr(750,root,root) %dir %{_sysconfdir}/ssl
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/ssl/server.*
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_ssl.conf
-%attr(755,root,root) %{_libexecdir}/mod_ssl.so
+%{_libexecdir}/mod_ssl.so
 %endif
 
 %files mod_status
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_status.conf
-%attr(755,root,root) %{_libexecdir}/mod_status.so
+%{_libexecdir}/mod_status.so
 
 %files mod_substitute
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_substitute.conf
-%attr(755,root,root) %{_libexecdir}/mod_substitute.so
+%{_libexecdir}/mod_substitute.so
 
 %files mod_unique_id
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_unique_id.conf
-%attr(755,root,root) %{_libexecdir}/mod_unique_id.so
+%{_libexecdir}/mod_unique_id.so
 
 %files mod_userdir
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_userdir.conf
-%attr(755,root,root) %{_libexecdir}/mod_userdir.so
+%{_libexecdir}/mod_userdir.so
 
 %files mod_usertrack
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_usertrack.conf
-%attr(755,root,root) %{_libexecdir}/mod_usertrack.so
+%{_libexecdir}/mod_usertrack.so
 
 %files mod_version
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_version.conf
-%attr(755,root,root) %{_libexecdir}/mod_version.so
+%{_libexecdir}/mod_version.so
 
 %files mod_vhost_alias
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libexecdir}/mod_vhost_alias.so
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_vhost_alias.conf
+%{_libexecdir}/mod_vhost_alias.so
 
 %files mod_watchdog
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_watchdog.conf
-%attr(755,root,root) %{_libexecdir}/mod_watchdog.so
+%{_libexecdir}/mod_watchdog.so
 
 %files mod_xml2enc
 %defattr(644,root,root,755)
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_mod_xml2enc.conf
-%attr(755,root,root) %{_libexecdir}/mod_xml2enc.so
+%{_libexecdir}/mod_xml2enc.so
 
 %files -n htpasswd-%{name}
 %defattr(644,root,root,755)
@@ -3937,5 +3937,6 @@ fi
 %files cgi_test
 %defattr(644,root,root,755)
 %dir %{_cgibindir}
-%attr(755,root,root) %{_cgibindir}/*
+%attr(755,root,root) %{_cgibindir}/printenv*
+%attr(755,root,root) %{_cgibindir}/test-cgi
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/conf.d/*_cgi_test.conf
